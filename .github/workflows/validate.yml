@@ -1,0 +1,18 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+      - name: Test transformation logic
+        run: Rscript tests/test-analysis.R
+      - name: Reject machine-specific paths
+        run: '! grep -R -E "/Users/|/Applications/" -- README.md R tests docs "Housing Price vs. Supply 2024.Rmd"'
+
